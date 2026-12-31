@@ -1,0 +1,20 @@
+# KALA HIT — Apache/Hostinger serving from repo root.
+# Inert on Netlify (netlify.toml in kala-hit-standalone/ governs there).
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Single-file game: always revalidate HTML so fixes reach players.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Don't serve repo/config files if the docroot is the repo root.
+<FilesMatch "\.(toml|md)$">
+  Require all denied
+</FilesMatch>
