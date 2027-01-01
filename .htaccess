@@ -15,6 +15,6 @@ DirectoryIndex index.html
 </IfModule>
 
 # Don't serve repo/config files if the docroot is the repo root.
-<FilesMatch "\.(toml|md)$">
+<FilesMatch "\.(toml|md|json)$">
   Require all denied
 </FilesMatch>
