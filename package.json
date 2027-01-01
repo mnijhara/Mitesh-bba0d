@@ -1,0 +1,1 @@
+{"description":"KALA HIT — Neon Rift, a single-file neon arcade game. Static site: no dependencies, no build step.","engines":{"node":">=18"},"name":"kala-hit-neon-rift","private":true,"scripts":{"build":"echo \"Static game: nothing to build\"","start":"echo \"Static game: serve this folder (index.html redirects into kala-hit-standalone/)\""},"version":"1.0.0"}

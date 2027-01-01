@@ -20,6 +20,10 @@ share text summarise the run (time, shot accuracy, max combo).
   the repo root (e.g. Hostinger/Apache) serve the game instead of a 404.
 - `.htaccess` (root) — Apache security/cache headers; inert on Netlify.
 - `robots.txt` — allow all (copied into the standalone folder for Netlify).
+- `package.json` (root + standalone) — no dependencies and no real build;
+  exists so Hostinger's Node.js pipeline (lalhit.fun, auto-deploy from `main`)
+  finds a package.json in whichever root directory it is pointed at and
+  publishes the static files as-is.
 
 ## Controls
 
